@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-070317-E00A-ComputingContributingRunTupleCardinality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "An occurrence of a binary pattern word \\(p\\) in a binary host word \\(w\\) is a strictly increasing selection of positions in \\(w\\) spelling \\(p\\). Write a nonempty pattern as its maximal runs \\(p=x_1^{u_1}\\cdots x_r^{u_r}\\), where \\(r\\ge1\\), each \\(u_i\\ge1\\), and the bits alternate. Delete the negligible boundary runs of \\(w\\): a first run with bit different from the first bit of \\(p\\) and a last run with bit different from the last bit of \\(p\\). If the same run is deleted twice, remove it only once. Denote the reduced host by \\(w'\\), with \\(R'\\) runs of positive lengths \\(v_1',\\ldots,v_{R'}'\\).\n\nLet \\(\\mathcal C_{r,\\mathrm{odd}}^{\\le R'}\\) be the set of tuples \\(C=(c_1,\\ldots,c_r)\\) of positive odd integers with \\(\\sum_{i=1}^{r}c_i\\le R'\\). Put \\(s_0=0\\) and \\(s_i=\\sum_{h=1}^{i}c_h\\). The run index sets in Bruda's formula are\n\\[\nA_i(C)=\\{j\\in\\mathbb Z:s_{i-1}<j\\le s_i,\\ j\\equiv i\\pmod 2\\}.\n\\]\nThe set of contributing tuples is\n\\[\nS_{p,w}=\\left\\{C\\in\\mathcal C_{r,\\mathrm{odd}}^{\\le R'}:\n\\sum_{j\\in A_i(C)}v_j'\\ge u_i\\text{ for every }1\\le i\\le r\\right\\}.\n\\]\nThese are exactly the tuples for which the corresponding product of differences of binomial coefficients in Bruda's subsequence count is positive. The paper proves the upper bound \\(|S_{p,w}|\\le|\\mathcal C_{r,\\mathrm{odd}}^{\\le R'}|\\), where the containing set has size \\(\\binom{\\lfloor(R'-r)/2\\rfloor+r}{r}\\) if \\(R'\\ge r\\) and size zero otherwise.\n\n**Problem.** Determine \\(|S_{p,w}|\\) for arbitrary such patterns and hosts, as requested in the second paragraph of Bruda's future research subsection on improving the bound. The exact-calculation branch of this question is made precise here by the following proposed evaluation formula, expressed directly in the run lengths.\n\nFor \\(0\\le a\\le b\\le R'\\) let\n\\[\nW(a,b)=\\sum_{\\substack{a<j\\le b\\\\j\\equiv a+1\\pmod 2}}v_j'.\n\\]\nSet \\(D_0(0)=1\\), and \\(D_0(b)=0\\) for \\(1\\le b\\le R'\\). For \\(1\\le i\\le r\\) and \\(0\\le b\\le R'\\), define\n\\[\nD_i(b)=\\sum_{\\substack{0\\le a<b\\\\b-a\\ \\mathrm{odd}\\\\W(a,b)\\ge u_i}}D_{i-1}(a).\n\\]\nProve the exact enumeration\n\\[\n\\boxed{|S_{p,w}|=\\sum_{b=0}^{R'}D_r(b)}\n\\]\nfor all these binary patterns and hosts. This computation uses only the run lengths and the aligned run indices. The recurrence is supplied here to specify an exact mathematical target for the original cardinality question.",
+          "title": "Exact cardinality of Bruda's contributing run-tuples",
+          "value": "The exact number of nonzero summands in Bruda’s run-based subsequence formula can sharpen the bound obtained by counting every possible odd composition. The recurrence computes that number directly from the two run-length sequences for arbitrary binary patterns and hosts."
+        },
+        "zh": {
+          "statement": "二进制模式词 \\(p\\) 在二进制宿主词 \\(w\\) 中的一次出现，是指在 \\(w\\) 中严格递增地选取一组位置，使其上的字母依次组成 \\(p\\)。将非空模式词写成极大游程分解 \\(p=x_1^{u_1}\\cdots x_r^{u_r}\\)，其中 \\(r\\ge1\\)，每个 \\(u_i\\ge1\\)，且游程的二进制位交替。删除 \\(w\\) 的可忽略边界游程，即二进制位不同于 \\(p\\) 首位的首游程和二进制位不同于 \\(p\\) 末位的末游程。同一个游程若符合两项删除条件，只删除一次。将所得宿主词记为 \\(w'\\)，其 \\(R'\\) 个游程的正长度依次为 \\(v_1',\\ldots,v_{R'}'\\)。\n\n令 \\(\\mathcal C_{r,\\mathrm{odd}}^{\\le R'}\\) 为所有分量均为正奇数且满足 \\(\\sum_{i=1}^{r}c_i\\le R'\\) 的元组 \\(C=(c_1,\\ldots,c_r)\\) 构成的集合。置 \\(s_0=0\\) 及 \\(s_i=\\sum_{h=1}^{i}c_h\\)。Bruda 的计数公式中的游程索引集合为\n\\[\nA_i(C)=\\{j\\in\\mathbb Z:s_{i-1}<j\\le s_i,\\ j\\equiv i\\pmod 2\\}.\n\\]\n有贡献的元组构成集合\n\\[\nS_{p,w}=\\left\\{C\\in\\mathcal C_{r,\\mathrm{odd}}^{\\le R'}:\n\\sum_{j\\in A_i(C)}v_j'\\ge u_i,\\ 1\\le i\\le r\\right\\}.\n\\]\n这些元组恰好对应 Bruda 子序列计数公式中二项式系数差的乘积为正的项。论文已证上界 \\(|S_{p,w}|\\le|\\mathcal C_{r,\\mathrm{odd}}^{\\le R'}|\\)。当 \\(R'\\ge r\\) 时，右端集合的基数为 \\(\\binom{\\lfloor(R'-r)/2\\rfloor+r}{r}\\)，其余情形的基数为零。\n\n**问题。** 对所有上述二进制模式词与宿主词求出 \\(|S_{p,w}|\\)。这是 Bruda 关于改进上界的未来研究小节第二段中提出的问题。为将其中精确求值的分支落实为确定的数学命题，本题给出如下直接使用游程长度的候选求值公式。\n\n对 \\(0\\le a\\le b\\le R'\\) 定义\n\\[\nW(a,b)=\\sum_{\\substack{a<j\\le b\\\\j\\equiv a+1\\pmod 2}}v_j'.\n\\]\n置 \\(D_0(0)=1\\)，并对 \\(1\\le b\\le R'\\) 置 \\(D_0(b)=0\\)。对 \\(1\\le i\\le r\\) 及 \\(0\\le b\\le R'\\)，递推定义\n\\[\nD_i(b)=\\sum_{\\substack{0\\le a<b\\\\b-a\\equiv 1\\pmod 2\\\\W(a,b)\\ge u_i}}D_{i-1}(a).\n\\]\n证明对所有上述模式词与宿主词成立的精确计数公式\n\\[\n\\boxed{|S_{p,w}|=\\sum_{b=0}^{R'}D_r(b)}.\n\\]\n这一计算只依赖各游程的长度和对齐后的游程索引。本递推由本题引入，用以精确表达原作者提出的基数计算问题。",
+          "title": "Bruda 子序列计数中有贡献的游程元组的精确基数",
+          "value": "精确计算 Bruda 按游程给出的子序列公式中非零求和项的数目，有助于改进将所有正奇数组合计入的原有上界。题面递推直接使用两个词的游程长度序列，并涵盖任意二进制模式词与宿主词。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Glenn Bruda"
+        ],
+        "locator": "Section Four, subsection Four, second paragraph, first sentence, printed page nineteen",
+        "path": "README.md",
+        "prior_credit": "Glenn Bruda proposed computing the cardinality of the contributing index set and gave its definition and the containing-set upper bound. The explicit recurrence in the statement is introduced for this entry to specify an exact calculation of the requested cardinality. The supplied fixed materials contain no established formal proof of this recurrence.",
+        "revision": "24f506b85a6935e945731f8b9224568dcb9af2d5",
+        "sha256": "5ca93c7a8c26d999ae1d803dd6aca0644c5632a863fbb47de94f7e7d7830f053"
+      },
+      "state": "preparing",
+      "target_digest": "d9190108cb8f8617e7b9ded3cb2760f9f96d03c51b9c642449595b521aada748"
+    }
+  }
 }
