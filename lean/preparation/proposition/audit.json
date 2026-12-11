@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A single pattern run is permitted. The empty host satisfies the disjunction and its positivity premise vacuously. A zero-run pattern has no first or last bit and lies outside the domain.",
+      "clause": "run-domain",
+      "conclusion": "Conversely, a common starting bit and alternating through both ordered length sequences realize the admissible data. The empty word realizes the zero host case.",
+      "definitions": "Each finite index identifies a maximal run in order. The reduced host removes the original boundary runs with mismatched bits, counting a shared removal once.",
+      "dependencies": "Definitions One dot Three and One dot Six and Theorem One dot Eight supply the interpretation. Lean represents the lengths as natural-valued functions.",
+      "hypotheses": "The pattern has at least one run and all existing lengths are positive. For a nonempty reduced host, alternating bits with both ends aligned force equal run-count parity.",
+      "nonvacuity": "A one-run pattern and aligned host of length one have a contributing tuple. Increasing the pattern length to two with the same host gives admissible data with no contribution.",
+      "quantifiers": "The proposition quantifies over every pattern and reduced host run count and every function of positive lengths on their respective finite index sets.",
+      "scope_and_credit": "Glenn Bruda supplies the binary word and reduced host conventions. This encoding preserves the input domain of his exact-size question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A total equal to the reduced host run count is allowed. A host with too few runs gives no positive tuple, and a zero coordinate fails the filter.",
+      "clause": "odd-tuples",
+      "conclusion": "The first two filter conditions select exactly the candidates that Bruda defines. Each ordered tuple corresponds to one finite function.",
+      "definitions": "The prefix sum includes exactly the coordinates strictly below its zero-based cutoff. Setting the cutoff to the pattern run count sums all coordinates.",
+      "dependencies": "Definition Three dot One supplies the tuple condition and Definition Three dot Three uses the same cumulative endpoints. Lean uses a filtered finite universe.",
+      "hypotheses": "Every candidate part is positive and odd. An individual part is at most the total, so the inclusive bound on the total makes every part fit the finite coordinate type.",
+      "nonvacuity": "For one pattern run and three reduced host runs, candidate lengths one and three pass. Length two fails the oddness requirement.",
+      "quantifiers": "The ambient tuple has one entry for each pattern run. Positivity and oddness apply to every entry, and the total condition applies to all entries together.",
+      "scope_and_credit": "The underlying set and its binomial cardinality come from Bruda. The containing-set cardinality in Lemma Three dot Five serves as background for the filtered count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality of capacity and required length is admitted. The final host run may be used, and a failure at any pattern run excludes the tuple.",
+      "clause": "matching-capacity",
+      "conclusion": "The filter selects the paper’s contributing subset. With adequate total capacity one can choose a letter from the last matching host run, which has positive length.",
+      "definitions": "The preceding prefix is a sum of one fewer odd lengths than the one-based pattern index. Its parity identifies the matching runs after translation to zero-based host indices.",
+      "dependencies": "Definition Three dot Three supplies interval parity. Equation Three groups positional choices by tuple, and the proof of Theorem One dot Eight identifies its nonzero support.",
+      "hypotheses": "Candidate intervals are nonempty and have valid endpoints. Positive host and pattern lengths make the capacity test equivalent to the paper’s nonzero factor test.",
+      "nonvacuity": "For the pattern of two zeros and the host zero-one-zero, the length-one candidate fails the capacity test and the length-three candidate attains the required capacity.",
+      "quantifiers": "Every candidate must satisfy the matching-capacity test for every pattern-run index.",
+      "scope_and_credit": "Bruda defines the subset by the nonzero support of his occurrence formula. The target assigns one unit to each tuple in that support.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Coincident endpoints give zero weight. An endpoint equal to the reduced run count still allows the last valid host run index.",
+      "clause": "endpoint-weight",
+      "conclusion": "Filtering host run indices by the two bounds and the parity gives the same natural-number weight as the restricted sum in the manuscript.",
+      "definitions": "Subtracting one from the one-based host index changes the interval to left closed and right open, and makes the matching parity equal to that of the earlier endpoint.",
+      "dependencies": "The interval reindexing uses Definition Three dot Three. The Lean weight sums over the finite universe of reduced host runs.",
+      "hypotheses": "For odd tuple parts the previous endpoint has the parity required by Bruda’s matching interval. The definition also applies to endpoints considered by the recurrence.",
+      "nonvacuity": "The interval from endpoint zero to endpoint one has the first reduced host run as its only summand and has positive weight when the host is nonempty.",
+      "quantifiers": "The weight is defined for each pair of ordered prefix endpoints including the final host boundary. Its sum considers each reduced host run.",
+      "scope_and_credit": "Bruda uses matching capacities in his contribution test. The entry packages them as a function of the two endpoints for use in its recurrence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With zero host runs the sole endpoint starts at one. Processing the first pattern run sets its count to zero because the predecessor sum is empty.",
+      "clause": "initial-counts",
+      "conclusion": "The two initializer branches give one at endpoint zero and zero at each positive endpoint, precisely the base conditions in the manuscript.",
+      "definitions": "The zeroth stage represents a sequence with no tuple parts. Its endpoint is the origin of the host prefix.",
+      "dependencies": "Lean initializes a left fold over the ordered pattern run lengths. The initializer tests equality with the distinguished zero endpoint.",
+      "hypotheses": "The endpoint type includes zero for every host run count, including a reduced host with no runs.",
+      "nonvacuity": "With one aligned run of length one on each side, the initial one at endpoint zero contributes one to the next stage at endpoint one.",
+      "quantifiers": "The initial vector gives a value for every endpoint from zero through the reduced run count before any pattern run is processed.",
+      "scope_and_credit": "This base condition belongs to the recurrence introduced in the entry. The original source supplies the contributing set whose cardinality is sought.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Endpoint zero has no predecessor. A stage with no adequate capacity contributes zero there and at any other endpoint where all predecessors fail.",
+      "clause": "transition",
+      "conclusion": "The guarded finite sum is the displayed recurrence. Making a list from the finite-indexed pattern lengths and folding from the left processes the runs in order.",
+      "definitions": "The fold step uses the current pattern run length and evaluates the previous-stage vector at each predecessor endpoint.",
+      "dependencies": "The fold uses the earlier definitions of weight and the initial count vector, with natural remainder and finite sums from the Mathlib environment.",
+      "hypotheses": "The predecessor is strictly earlier, the difference is odd, and the matching capacity reaches the current run length. Order makes the natural subtraction exact.",
+      "nonvacuity": "An adjacent transition from zero to one succeeds when the first host run reaches the first pattern run length. It adds the unit from the initializer.",
+      "quantifiers": "Each stage processes one pattern run. At each inclusive endpoint the updated count sums the previous counts at every admissible predecessor.",
+      "scope_and_credit": "The exact recurrence is supplied by this entry. The paper gives the support predicate and upper bound, and asks for the exact size.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty reduced host or too few host runs gives zero. Including all endpoints also counts tuples ending before the end of a longer host.",
+      "clause": "exact-cardinality",
+      "conclusion": "The direction is the asserted equality. It gives the exact count of tuples by adding the final recurrence values over all terminal endpoints.",
+      "definitions": "The left side is the cardinality of the contributing filter. The right side sums the vector obtained after processing all pattern runs.",
+      "dependencies": "The proof obligation is to identify each final stage value with the cardinality of the terminal-endpoint class. The frozen formulation supplies both the filtered set and the recurrence.",
+      "hypotheses": "The candidate total bound places the terminal endpoint in range. An admitted tuple may end strictly before the last host run, and a nonempty contributing set is unnecessary.",
+      "nonvacuity": "The pattern zero and host zero-one-zero give two tuples, one ending at the first host boundary and one at the third.",
+      "quantifiers": "The exact equality is required for every admissible input, with the sum ranging over every possible final prefix endpoint.",
+      "scope_and_credit": "Bruda poses the exact-size question on page nineteen. The frozen equality states a specific method of evaluation provided by the entry.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1270c89c1ed9933bb1b21646f902cc428b7361ba4cb14c857d2e5bdf9f11d29d",
+  "repository": "lean4human/L4H-20261211-070317-E00A-ComputingContributingRunTupleCardinality",
+  "reviewer_operation": "site-review-uvtppcfOiS2xFnOOikAjnJB6kpj2G3o3zr2DzlOmt4c",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Glenn Bruda explicitly poses computing the size of the contributing tuple set on printed page nineteen. The original definitions and the proof of Theorem One dot Eight identify the constituents of that set. The manuscript makes the exact-size branch definite with a new endpoint recurrence. The seven audited clauses cover the input domain, candidate tuples, contribution test, weight, initial counts, transition and final equality. The containing-set bound and the lower-bound direction are background and distinct questions respectively.",
+  "source_digest": "5ca93c7a8c26d999ae1d803dd6aca0644c5632a863fbb47de94f7e7d7830f053",
+  "target_id": "proposition"
+}
