@@ -24,6 +24,30 @@
           "value": "精确计算 Bruda 按游程给出的子序列公式中非零求和项的数目，有助于改进将所有正奇数组合计入的原有上界。题面递推直接使用两个词的游程长度序列，并涵盖任意二进制模式词与宿主词。"
         }
       },
+      "review": {
+        "boundary_cases": "The nonempty pattern may have one run. An empty reduced host, a host with fewer runs than the pattern, and hosts admitting no occurrence are covered. The empty prefix contributes an initial one at zero.",
+        "correspondence": {
+          "conclusion": "The requested value is obtained by summing the final recurrence over each possible ending run boundary. Both representations equate this sum to the cardinality of the contributing tuple set.",
+          "correspondence": "Convert a one-based host run index to its zero-based predecessor. The sum of odd tuple parts fixes the parity at each endpoint, so the manuscript’s matching intervals agree with the Lean weight predicate.",
+          "definitions": "Definitions One dot Three, One dot Six, Three dot One and Three dot Three describe maximal runs, negligible boundary runs, odd tuples and aligned intervals. The proof of Theorem One dot Eight defines the contributing subset by capacity.",
+          "hypotheses": "The frozen setting ranges over a nonempty binary pattern and any finite binary host after boundary reduction. All existing lengths are positive, and a nonempty reduced host has the same run-count parity as the pattern.",
+          "reviewer": "site-review-uvtppcfOiS2xFnOOikAjnJB6kpj2G3o3zr2DzlOmt4c",
+          "scope": "The entry implements the exact-size branch through a specific recurrence. The alternate upper-bound direction, the lower-bound direction and the eventual polynomial degree and finite-alphabet questions each have different targets.",
+          "source_statement": "On printed page nineteen of the first arXiv version, the first sentence of the second paragraph of subsection four of section four explicitly proposes computing the size of the contributing tuple set."
+        },
+        "dependencies": "The comparison uses the paper’s definitions, Equation Three and its future research question. The frozen proposition is a single Mathlib-importing declaration whose sums and fold refer to no Trureturing result.",
+        "domains": "Pattern and reduced host lengths are natural-valued functions on their respective finite run index types. Tuple coordinates and prefix endpoints use a finite range that includes zero and the final host boundary.",
+        "evidence": {
+          "audit_sha256": "12899747484310589a09068cc2a0f8c422bbf7a0ee644fd27a5e9bac52586de8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1270c89c1ed9933bb1b21646f902cc428b7361ba4cb14c857d2e5bdf9f11d29d"
+        },
+        "nonvacuity": "With a one-letter zero pattern and the host zero-one-zero, candidate lengths one and three both contribute. With a two-letter all-zero pattern and the same host, only the length-three tuple contributes.",
+        "preparer": "site-publication-24f506b85a6935e945731f8b9224568dcb9af2d5",
+        "reviewer": "site-review-uvtppcfOiS2xFnOOikAjnJB6kpj2G3o3zr2DzlOmt4c",
+        "source_sha256": "5ca93c7a8c26d999ae1d803dd6aca0644c5632a863fbb47de94f7e7d7830f053",
+        "target_digest": "d9190108cb8f8617e7b9ded3cb2760f9f96d03c51b9c642449595b521aada748"
+      },
       "source": {
         "authors": [
           "Glenn Bruda"
@@ -34,7 +58,7 @@
         "revision": "24f506b85a6935e945731f8b9224568dcb9af2d5",
         "sha256": "5ca93c7a8c26d999ae1d803dd6aca0644c5632a863fbb47de94f7e7d7830f053"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d9190108cb8f8617e7b9ded3cb2760f9f96d03c51b9c642449595b521aada748"
     }
   }
