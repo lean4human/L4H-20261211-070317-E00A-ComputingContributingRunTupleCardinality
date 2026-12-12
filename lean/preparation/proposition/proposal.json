@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The pattern is nonempty and its number of runs satisfies \\(r\\ge1\\). The host can have any finite length, with any number of runs, and need not contain the pattern. All existing run lengths are positive integers. Maximal runs in binary words have alternating bits. After the negligible boundary runs are removed, the host is either empty or its first and last bits match those of the pattern, so either \\(R'=0\\) or \\(R'\\equiv r\\pmod 2\\). Any positive run length data with this parity condition can be realized by aligned binary words. Empty sums are zero. No assumption that \\(r\\ge2\\), \\(R'\\ge r\\), or \\(|S_{p,w}|>0\\) is imposed.",
+      "id": "run-domain",
+      "lean_fragment": "exact ∀ (r R : ℕ) (u : Fin r → ℕ) (v : Fin R → ℕ),\n    0 < r →\n    (∀ i, 0 < u i) →\n    (∀ j, 0 < v j) →\n    (R = 0 ∨ R % 2 = r % 2) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let \\(\\mathcal C_{r,\\mathrm{odd}}^{\\le R'}\\) be the set of tuples \\(C=(c_1,\\ldots,c_r)\\) of positive odd integers with \\(\\sum_{i=1}^{r}c_i\\le R'\\). Put \\(s_0=0\\) and \\(s_i=\\sum_{h=1}^{i}c_h\\). The run index sets in Bruda's formula are",
+      "id": "odd-tuples",
+      "lean_fragment": "let prefixSum : (Fin r → Fin (R + 1)) → ℕ → ℕ := fun c k =>\n      Finset.sum (Finset.univ : Finset (Fin r)) (fun i =>\n        if i.val < k then (c i).val else 0)\n    let contributing : Finset (Fin r → Fin (R + 1)) :=\n      (Finset.univ : Finset (Fin r → Fin (R + 1))).filter (fun c =>\n        (∀ i, 0 < (c i).val ∧ (c i).val % 2 = 1) ∧\n        prefixSum c r ≤ R ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let \\(\\mathcal C_{r,\\mathrm{odd}}^{\\le R'}\\) be the set of tuples \\(C=(c_1,\\ldots,c_r)\\) of positive odd integers with \\(\\sum_{i=1}^{r}c_i\\le R'\\). Put \\(s_0=0\\) and \\(s_i=\\sum_{h=1}^{i}c_h\\). The run index sets in Bruda's formula are\n\\[\nA_i(C)=\\{j\\in\\mathbb Z:s_{i-1}<j\\le s_i,\\ j\\equiv i\\pmod 2\\}.\n\\]\nThe set of contributing tuples is\n\\[\nS_{p,w}=\\left\\{C\\in\\mathcal C_{r,\\mathrm{odd}}^{\\le R'}:\n\\sum_{j\\in A_i(C)}v_j'\\ge u_i\\text{ for every }1\\le i\\le r\\right\\}.\n\\]\nThese are exactly the tuples for which the corresponding product of differences of binomial coefficients in Bruda's subsequence count is positive. The paper proves the upper bound \\(|S_{p,w}|\\le|\\mathcal C_{r,\\mathrm{odd}}^{\\le R'}|\\), where the containing set has size \\(\\binom{\\lfloor(R'-r)/2\\rfloor+r}{r}\\) if \\(R'\\ge r\\) and size zero otherwise.",
+      "id": "matching-capacity",
+      "lean_fragment": "let contributing : Finset (Fin r → Fin (R + 1)) :=\n      (Finset.univ : Finset (Fin r → Fin (R + 1))).filter (fun c =>\n        (∀ i, 0 < (c i).val ∧ (c i).val % 2 = 1) ∧\n        prefixSum c r ≤ R ∧\n        (∀ i, u i ≤ weight (prefixSum c i.val) (prefixSum c (i.val + 1))))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For \\(0\\le a\\le b\\le R'\\) let\n\\[\nW(a,b)=\\sum_{\\substack{a<j\\le b\\\\j\\equiv a+1\\pmod 2}}v_j'.\n\\]",
+      "id": "endpoint-weight",
+      "lean_fragment": "let weight : ℕ → ℕ → ℕ := fun a b =>\n      Finset.sum (Finset.univ : Finset (Fin R)) (fun j =>\n        if a ≤ j.val ∧ j.val < b ∧ j.val % 2 = a % 2 then v j else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set \\(D_0(0)=1\\), and \\(D_0(b)=0\\) for \\(1\\le b\\le R'\\). For \\(1\\le i\\le r\\) and \\(0\\le b\\le R'\\), define",
+      "id": "initial-counts",
+      "lean_fragment": "(fun b => if b.val = 0 then 1 else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set \\(D_0(0)=1\\), and \\(D_0(b)=0\\) for \\(1\\le b\\le R'\\). For \\(1\\le i\\le r\\) and \\(0\\le b\\le R'\\), define\n\\[\nD_i(b)=\\sum_{\\substack{0\\le a<b\\\\b-a\\ \\mathrm{odd}\\\\W(a,b)\\ge u_i}}D_{i-1}(a).\n\\]",
+      "id": "transition",
+      "lean_fragment": "let counts : Fin (R + 1) → ℕ :=\n      (List.ofFn u).foldl\n        (fun (prev : Fin (R + 1) → ℕ) size =>\n          fun b =>\n            Finset.sum (Finset.univ : Finset (Fin (R + 1))) (fun a =>\n              if a.val < b.val ∧ (b.val - a.val) % 2 = 1 ∧\n                size ≤ weight a.val b.val then prev a else 0))\n        (fun b => if b.val = 0 then 1 else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove the exact enumeration\n\\[\n\\boxed{|S_{p,w}|=\\sum_{b=0}^{R'}D_r(b)}\n\\]\nfor all these binary patterns and hosts. This computation uses only the run lengths and the aligned run indices. The recurrence is supplied here to specify an exact mathematical target for the original cardinality question.",
+      "id": "exact-cardinality",
+      "lean_fragment": "contributing.card = Finset.sum (Finset.univ : Finset (Fin (R + 1))) counts",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-35ca9b71da5c3dadbdf09185aac03dab8362a05a",
+  "reading": {
+    "en": {
+      "contribution": "The entry gives a recurrence from the two ordered sequences of run lengths. At each pattern run it adds the counts of earlier endpoints that yield a positive odd interval with enough matching letters. The proposed equality sums the counts after the last pattern run over every final endpoint.",
+      "credit": "Glenn Bruda defined the contributing set, established the upper bound from the size of the containing set, and asked for the exact cardinality in the second paragraph of the fourth future research subsection. The recurrence in this entry specifies the exact calculation branch of his question.",
+      "motivation": "The run formula for subsequence occurrences includes terms that vanish. Counting exactly how many terms contribute for a given binary pattern and host makes the support of the formula explicit and refines the count of all candidate tuples.",
+      "statement": "An occurrence of a binary pattern word \\(p\\) in a binary host word \\(w\\) is a strictly increasing selection of positions in \\(w\\) spelling \\(p\\). Write a nonempty pattern as its maximal runs \\(p=x_1^{u_1}\\cdots x_r^{u_r}\\), where \\(r\\ge1\\), each \\(u_i\\ge1\\), and the bits alternate. Delete the negligible boundary runs of \\(w\\): a first run with bit different from the first bit of \\(p\\) and a last run with bit different from the last bit of \\(p\\). If the same run is deleted twice, remove it only once. Denote the reduced host by \\(w'\\), with \\(R'\\) runs of positive lengths \\(v_1',\\ldots,v_{R'}'\\).\n\nLet \\(\\mathcal C_{r,\\mathrm{odd}}^{\\le R'}\\) be the set of tuples \\(C=(c_1,\\ldots,c_r)\\) of positive odd integers with \\(\\sum_{i=1}^{r}c_i\\le R'\\). Put \\(s_0=0\\) and \\(s_i=\\sum_{h=1}^{i}c_h\\). The run index sets in Bruda's formula are\n\\[\nA_i(C)=\\{j\\in\\mathbb Z:s_{i-1}<j\\le s_i,\\ j\\equiv i\\pmod 2\\}.\n\\]\nThe set of contributing tuples is\n\\[\nS_{p,w}=\\left\\{C\\in\\mathcal C_{r,\\mathrm{odd}}^{\\le R'}:\n\\sum_{j\\in A_i(C)}v_j'\\ge u_i\\text{ for every }1\\le i\\le r\\right\\}.\n\\]\nThese are exactly the tuples for which the corresponding product of differences of binomial coefficients in Bruda's subsequence count is positive. The paper proves the upper bound \\(|S_{p,w}|\\le|\\mathcal C_{r,\\mathrm{odd}}^{\\le R'}|\\), where the containing set has size \\(\\binom{\\lfloor(R'-r)/2\\rfloor+r}{r}\\) if \\(R'\\ge r\\) and size zero otherwise.\n\n**Problem.** Determine \\(|S_{p,w}|\\) for arbitrary such patterns and hosts, as requested in the second paragraph of Bruda's future research subsection on improving the bound. The exact-calculation branch of this question is made precise here by the following proposed evaluation formula, expressed directly in the run lengths.\n\nFor \\(0\\le a\\le b\\le R'\\) let\n\\[\nW(a,b)=\\sum_{\\substack{a<j\\le b\\\\j\\equiv a+1\\pmod 2}}v_j'.\n\\]\nSet \\(D_0(0)=1\\), and \\(D_0(b)=0\\) for \\(1\\le b\\le R'\\). For \\(1\\le i\\le r\\) and \\(0\\le b\\le R'\\), define\n\\[\nD_i(b)=\\sum_{\\substack{0\\le a<b\\\\b-a\\ \\mathrm{odd}\\\\W(a,b)\\ge u_i}}D_{i-1}(a).\n\\]\nProve the exact enumeration\n\\[\n\\boxed{|S_{p,w}|=\\sum_{b=0}^{R'}D_r(b)}\n\\]\nfor all these binary patterns and hosts. This computation uses only the run lengths and the aligned run indices. The recurrence is supplied here to specify an exact mathematical target for the original cardinality question.",
+      "title": "Exact cardinality of Bruda's contributing run-tuples"
+    },
+    "zh": {
+      "contribution": "本条目用两列有序的游程长度给出递推。处理每个模式游程时，累加能够形成正奇数长度区间且匹配字母容量充足的前端点计数。所求等式对处理完最后一个模式游程后的所有终点计数求和。",
+      "credit": "Glenn Bruda 定义了有贡献的元组集合，证明了由包含集大小给出的上界，并在未来研究第四小节第二段提出精确计算该集合的基数。题面的递推给出了原问题精确求值分支的具体数学表述。",
+      "motivation": "按游程计算子序列出现次数的公式中，有些求和项为零。对给定的二进制模式词和宿主词精确计算有贡献的项数，可以确定该公式的非零项数，并细化由全部候选元组得到的计数上界。",
+      "statement": "二进制模式词 \\(p\\) 在二进制宿主词 \\(w\\) 中的一次出现，是指在 \\(w\\) 中严格递增地选取一组位置，使其上的字母依次组成 \\(p\\)。将非空模式词写成极大游程分解 \\(p=x_1^{u_1}\\cdots x_r^{u_r}\\)，其中 \\(r\\ge1\\)，每个 \\(u_i\\ge1\\)，且游程的二进制位交替。删除 \\(w\\) 的可忽略边界游程，即二进制位不同于 \\(p\\) 首位的首游程和二进制位不同于 \\(p\\) 末位的末游程。同一个游程若符合两项删除条件，只删除一次。将所得宿主词记为 \\(w'\\)，其 \\(R'\\) 个游程的正长度依次为 \\(v_1',\\ldots,v_{R'}'\\)。\n\n令 \\(\\mathcal C_{r,\\mathrm{odd}}^{\\le R'}\\) 为所有分量均为正奇数且满足 \\(\\sum_{i=1}^{r}c_i\\le R'\\) 的元组 \\(C=(c_1,\\ldots,c_r)\\) 构成的集合。置 \\(s_0=0\\) 及 \\(s_i=\\sum_{h=1}^{i}c_h\\)。Bruda 的计数公式中的游程索引集合为\n\\[\nA_i(C)=\\{j\\in\\mathbb Z:s_{i-1}<j\\le s_i,\\ j\\equiv i\\pmod 2\\}.\n\\]\n有贡献的元组构成集合\n\\[\nS_{p,w}=\\left\\{C\\in\\mathcal C_{r,\\mathrm{odd}}^{\\le R'}:\n\\sum_{j\\in A_i(C)}v_j'\\ge u_i,\\ 1\\le i\\le r\\right\\}.\n\\]\n这些元组恰好对应 Bruda 子序列计数公式中二项式系数差的乘积为正的项。论文已证上界 \\(|S_{p,w}|\\le|\\mathcal C_{r,\\mathrm{odd}}^{\\le R'}|\\)。当 \\(R'\\ge r\\) 时，右端集合的基数为 \\(\\binom{\\lfloor(R'-r)/2\\rfloor+r}{r}\\)，其余情形的基数为零。\n\n**问题。** 对所有上述二进制模式词与宿主词求出 \\(|S_{p,w}|\\)。这是 Bruda 关于改进上界的未来研究小节第二段中提出的问题。为将其中精确求值的分支落实为确定的数学命题，本题给出如下直接使用游程长度的候选求值公式。\n\n对 \\(0\\le a\\le b\\le R'\\) 定义\n\\[\nW(a,b)=\\sum_{\\substack{a<j\\le b\\\\j\\equiv a+1\\pmod 2}}v_j'.\n\\]\n置 \\(D_0(0)=1\\)，并对 \\(1\\le b\\le R'\\) 置 \\(D_0(b)=0\\)。对 \\(1\\le i\\le r\\) 及 \\(0\\le b\\le R'\\)，递推定义\n\\[\nD_i(b)=\\sum_{\\substack{0\\le a<b\\\\b-a\\equiv 1\\pmod 2\\\\W(a,b)\\ge u_i}}D_{i-1}(a).\n\\]\n证明对所有上述模式词与宿主词成立的精确计数公式\n\\[\n\\boxed{|S_{p,w}|=\\sum_{b=0}^{R'}D_r(b)}.\n\\]\n这一计算只依赖各游程的长度和对齐后的游程索引。本递推由本题引入，用以精确表达原作者提出的基数计算问题。",
+      "title": "Bruda 子序列计数中有贡献的游程元组的精确基数"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-070317-E00A-ComputingContributingRunTupleCardinality",
+  "review_scope": {
+    "boundary_cases": "The domain includes an empty reduced host, a single pattern run, a host with fewer runs than the pattern, and pairs with no contributing tuple. A tuple can end before the last host run and each empty sum is zero.",
+    "correspondence": {
+      "conclusion": "The number of contributing tuples equals the sum of the candidate recurrence’s completed counts over all possible final endpoints.",
+      "correspondence": "The target uses ordered finite run length functions. Prefix lengths determine interval endpoints, and shifting one based host run numbers by one gives the weight function’s index test. The filter, initial function, left fold, and final sum represent the manuscript’s set and evaluation.",
+      "definitions": "Remove the mismatching boundary runs and take consecutive intervals of positive odd run lengths. An interval may contribute when its matching host runs have enough letters. Its weight is the sum of the lengths of those matching runs.",
+      "hypotheses": "The pattern is a nonempty binary word and the finite binary host may be empty. Existing run lengths are positive. For a nonempty reduced host the endpoints align and its run count has the parity of the pattern run count.",
+      "reviewer": "site-review-HhyZiN_KtTUEhWewlqpMjSO5qjnfk1_O9MpJ_IYvoN8",
+      "scope": "The entry gives a proposed exact evaluation for the exact cardinality branch of Bruda’s fourth future research subsection. The upper bound from all positive odd tuples is background. Other proposed bounds and finite alphabet extensions are separate directions.",
+      "source_statement": "Glenn Bruda asks for the size of the set of contributing run tuples in the first sentence of the second paragraph of the fourth future research subsection, on printed page nineteen."
+    },
+    "dependencies": "The target imports Mathlib and uses finite function enumeration, finite sums, and a left fold. Bruda’s binary run definitions and support criterion give the mathematical interpretation of this target.",
+    "domains": "The data are natural numbers indexed by the positive pattern run count and the possibly zero reduced host run count. Tuple entries and recurrence endpoints use the bounded type from zero through the reduced host run count.",
+    "nonvacuity": "One zero as both pattern and host yields positive run lengths, aligned run counts, and a single contributing tuple. A pattern of two zeros with the same host exercises the zero cardinality case.",
+    "preparer": "site-publication-35ca9b71da5c3dadbdf09185aac03dab8362a05a",
+    "reviewer": "site-review-HhyZiN_KtTUEhWewlqpMjSO5qjnfk1_O9MpJ_IYvoN8",
+    "source_sha256": "6a99ecc402215143c4d21336f1c8a7388f1afc0d3fd09c094efa0551c3d671ca",
+    "target_digest": "135f4fa86f0418526d6d07def7f646c8d06fc2ac48a2955d9a46959380cdf0fd"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Glenn Bruda"
+    ],
+    "locator": "Section Four, subsection Four, second paragraph, first sentence, printed page nineteen",
+    "path": "README.md",
+    "prior_credit": "Glenn Bruda proposed computing the cardinality of the contributing index set and gave its definition and the containing-set upper bound. The explicit recurrence in the statement is introduced for this entry to specify an exact calculation of the requested cardinality. The supplied fixed materials contain no established formal proof of this recurrence.",
+    "revision": "35ca9b71da5c3dadbdf09185aac03dab8362a05a",
+    "sha256": "6a99ecc402215143c4d21336f1c8a7388f1afc0d3fd09c094efa0551c3d671ca"
+  },
+  "source_digest": "6a99ecc402215143c4d21336f1c8a7388f1afc0d3fd09c094efa0551c3d671ca",
+  "sources": {
+    "README.md": {
+      "sha256": "6a99ecc402215143c4d21336f1c8a7388f1afc0d3fd09c094efa0551c3d671ca"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact ∀ (r R : ℕ) (u : Fin r → ℕ) (v : Fin R → ℕ),\n    0 < r →\n    (∀ i, 0 < u i) →\n    (∀ j, 0 < v j) →\n    (R = 0 ∨ R % 2 = r % 2) →\n    let weight : ℕ → ℕ → ℕ := fun a b =>\n      Finset.sum (Finset.univ : Finset (Fin R)) (fun j =>\n        if a ≤ j.val ∧ j.val < b ∧ j.val % 2 = a % 2 then v j else 0)\n    let prefixSum : (Fin r → Fin (R + 1)) → ℕ → ℕ := fun c k =>\n      Finset.sum (Finset.univ : Finset (Fin r)) (fun i =>\n        if i.val < k then (c i).val else 0)\n    let contributing : Finset (Fin r → Fin (R + 1)) :=\n      (Finset.univ : Finset (Fin r → Fin (R + 1))).filter (fun c =>\n        (∀ i, 0 < (c i).val ∧ (c i).val % 2 = 1) ∧\n        prefixSum c r ≤ R ∧\n        (∀ i, u i ≤ weight (prefixSum c i.val) (prefixSum c (i.val + 1))))\n    let counts : Fin (R + 1) → ℕ :=\n      (List.ofFn u).foldl\n        (fun (prev : Fin (R + 1) → ℕ) size =>\n          fun b =>\n            Finset.sum (Finset.univ : Finset (Fin (R + 1))) (fun a =>\n              if a.val < b.val ∧ (b.val - a.val) % 2 = 1 ∧\n                size ≤ weight a.val b.val then prev a else 0))\n        (fun b => if b.val = 0 then 1 else 0)\n    contributing.card = Finset.sum (Finset.univ : Finset (Fin (R + 1))) counts\n",
+    "state": "preparing",
+    "target_digest": "135f4fa86f0418526d6d07def7f646c8d06fc2ac48a2955d9a46959380cdf0fd"
+  },
+  "target_id": "proposition"
+}
