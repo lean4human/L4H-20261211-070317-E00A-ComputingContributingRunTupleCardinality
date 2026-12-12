@@ -10,14 +10,14 @@ def wishpool_target_prop : Prop := by
     let weight : ℕ → ℕ → ℕ := fun a b =>
       Finset.sum (Finset.univ : Finset (Fin R)) (fun j =>
         if a ≤ j.val ∧ j.val < b ∧ j.val % 2 = a % 2 then v j else 0)
-    let prefix : (Fin r → Fin (R + 1)) → ℕ → ℕ := fun c k =>
+    let prefixSum : (Fin r → Fin (R + 1)) → ℕ → ℕ := fun c k =>
       Finset.sum (Finset.univ : Finset (Fin r)) (fun i =>
         if i.val < k then (c i).val else 0)
     let contributing : Finset (Fin r → Fin (R + 1)) :=
       (Finset.univ : Finset (Fin r → Fin (R + 1))).filter (fun c =>
         (∀ i, 0 < (c i).val ∧ (c i).val % 2 = 1) ∧
-        prefix c r ≤ R ∧
-        (∀ i, u i ≤ weight (prefix c i.val) (prefix c (i.val + 1))))
+        prefixSum c r ≤ R ∧
+        (∀ i, u i ≤ weight (prefixSum c i.val) (prefixSum c (i.val + 1))))
     let counts : Fin (R + 1) → ℕ :=
       (List.ofFn u).foldl
         (fun (prev : Fin (R + 1) → ℕ) size =>
