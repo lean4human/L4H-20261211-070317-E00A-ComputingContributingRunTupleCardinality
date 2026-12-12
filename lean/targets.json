@@ -24,6 +24,30 @@
           "value": "精确计算 Bruda 按游程给出的子序列公式中非零求和项的数目，有助于改进将所有正奇数组合计入的原有上界。题面递推直接使用两个词的游程长度序列，并涵盖任意二进制模式词与宿主词。"
         }
       },
+      "review": {
+        "boundary_cases": "The domain includes an empty reduced host, a single pattern run, a host with fewer runs than the pattern, and pairs with no contributing tuple. A tuple can end before the last host run and each empty sum is zero.",
+        "correspondence": {
+          "conclusion": "The number of contributing tuples equals the sum of the candidate recurrence’s completed counts over all possible final endpoints.",
+          "correspondence": "The target uses ordered finite run length functions. Prefix lengths determine interval endpoints, and shifting one based host run numbers by one gives the weight function’s index test. The filter, initial function, left fold, and final sum represent the manuscript’s set and evaluation.",
+          "definitions": "Remove the mismatching boundary runs and take consecutive intervals of positive odd run lengths. An interval may contribute when its matching host runs have enough letters. Its weight is the sum of the lengths of those matching runs.",
+          "hypotheses": "The pattern is a nonempty binary word and the finite binary host may be empty. Existing run lengths are positive. For a nonempty reduced host the endpoints align and its run count has the parity of the pattern run count.",
+          "reviewer": "site-review-HhyZiN_KtTUEhWewlqpMjSO5qjnfk1_O9MpJ_IYvoN8",
+          "scope": "The entry gives a proposed exact evaluation for the exact cardinality branch of Bruda’s fourth future research subsection. The upper bound from all positive odd tuples is background. Other proposed bounds and finite alphabet extensions are separate directions.",
+          "source_statement": "Glenn Bruda asks for the size of the set of contributing run tuples in the first sentence of the second paragraph of the fourth future research subsection, on printed page nineteen."
+        },
+        "dependencies": "The target imports Mathlib and uses finite function enumeration, finite sums, and a left fold. Bruda’s binary run definitions and support criterion give the mathematical interpretation of this target.",
+        "domains": "The data are natural numbers indexed by the positive pattern run count and the possibly zero reduced host run count. Tuple entries and recurrence endpoints use the bounded type from zero through the reduced host run count.",
+        "evidence": {
+          "audit_sha256": "2267015454b7c78ff5417ad7fbe059a310823be8ec2f2b4facd346f80c076188",
+          "owner_pull_request": 2,
+          "proposal_sha256": "30907eabbd0bf1b64811b4872c167e5e11f9ed6d946903c141fada6b7f1a8fa7"
+        },
+        "nonvacuity": "One zero as both pattern and host yields positive run lengths, aligned run counts, and a single contributing tuple. A pattern of two zeros with the same host exercises the zero cardinality case.",
+        "preparer": "site-publication-35ca9b71da5c3dadbdf09185aac03dab8362a05a",
+        "reviewer": "site-review-HhyZiN_KtTUEhWewlqpMjSO5qjnfk1_O9MpJ_IYvoN8",
+        "source_sha256": "6a99ecc402215143c4d21336f1c8a7388f1afc0d3fd09c094efa0551c3d671ca",
+        "target_digest": "135f4fa86f0418526d6d07def7f646c8d06fc2ac48a2955d9a46959380cdf0fd"
+      },
       "source": {
         "authors": [
           "Glenn Bruda"
@@ -34,7 +58,7 @@
         "revision": "35ca9b71da5c3dadbdf09185aac03dab8362a05a",
         "sha256": "6a99ecc402215143c4d21336f1c8a7388f1afc0d3fd09c094efa0551c3d671ca"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "135f4fa86f0418526d6d07def7f646c8d06fc2ac48a2955d9a46959380cdf0fd"
     }
   }
