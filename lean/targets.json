@@ -31,11 +31,11 @@
         "locator": "Section Four, subsection Four, second paragraph, first sentence, printed page nineteen",
         "path": "README.md",
         "prior_credit": "Glenn Bruda proposed computing the cardinality of the contributing index set and gave its definition and the containing-set upper bound. The explicit recurrence in the statement is introduced for this entry to specify an exact calculation of the requested cardinality. The supplied fixed materials contain no established formal proof of this recurrence.",
-        "revision": "24f506b85a6935e945731f8b9224568dcb9af2d5",
-        "sha256": "5ca93c7a8c26d999ae1d803dd6aca0644c5632a863fbb47de94f7e7d7830f053"
+        "revision": "35ca9b71da5c3dadbdf09185aac03dab8362a05a",
+        "sha256": "6a99ecc402215143c4d21336f1c8a7388f1afc0d3fd09c094efa0551c3d671ca"
       },
       "state": "preparing",
-      "target_digest": "d9190108cb8f8617e7b9ded3cb2760f9f96d03c51b9c642449595b521aada748"
+      "target_digest": "135f4fa86f0418526d6d07def7f646c8d06fc2ac48a2955d9a46959380cdf0fd"
     }
   }
 }
